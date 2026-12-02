@@ -1,0 +1,46 @@
+/* ═══════════════════════════════════════════
+   Pizza Manager — components.js
+   Loads sidebar, topbar, footer into every page.
+   Needs Live Server (fetch). Open via http://, not file://
+   ═══════════════════════════════════════════ */
+
+async function loadComponent(selector, filePath) {
+  const target = document.querySelector(selector);
+  if (!target) return;
+  try {
+    const res = await fetch(filePath);
+    if (!res.ok) throw new Error(`${res.status} ${filePath}`);
+    target.innerHTML = await res.text();
+  } catch (err) {
+    console.error('Component load failed:', err.message,
+      '— run the project with Live Server.');
+  }
+}
+
+function setActiveNav() {
+  const page = document.body.dataset.page || '';
+  document.querySelectorAll('.sidebar .nav-item[data-page]').forEach(item => {
+    item.classList.toggle('active', item.dataset.page === page);
+  });
+}
+
+function bindMenuToggle() {
+  const btn = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+  if (!btn || !sidebar) return;
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('sidebar-open');
+  });
+}
+
+async function loadAllComponents() {
+  await Promise.all([
+    loadComponent('#sidebar-placeholder', 'components/sidebar.html'),
+    loadComponent('#topbar-placeholder',  'components/topbar.html'),
+    loadComponent('#footer-placeholder',  'components/footer.html')
+  ]);
+  setActiveNav();
+  bindMenuToggle();
+}
+
+document.addEventListener('DOMContentLoaded', loadAllComponents);
