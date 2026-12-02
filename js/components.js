@@ -4,12 +4,15 @@
    Needs Live Server (fetch). Open via http://, not file://
    ═══════════════════════════════════════════ */
 
-async function loadComponent(selector, filePath) {
+const componentBaseUrl = new URL('../components/', document.currentScript.src);
+
+async function loadComponent(selector, fileName) {
   const target = document.querySelector(selector);
   if (!target) return;
   try {
-    const res = await fetch(filePath);
-    if (!res.ok) throw new Error(`${res.status} ${filePath}`);
+    const componentUrl = new URL(fileName, componentBaseUrl);
+    const res = await fetch(componentUrl);
+    if (!res.ok) throw new Error(`${res.status} ${componentUrl.pathname}`);
     target.innerHTML = await res.text();
   } catch (err) {
     console.error('Component load failed:', err.message,
@@ -35,9 +38,9 @@ function bindMenuToggle() {
 
 async function loadAllComponents() {
   await Promise.all([
-    loadComponent('#sidebar-placeholder', 'components/sidebar.html'),
-    loadComponent('#topbar-placeholder',  'components/topbar.html'),
-    loadComponent('#footer-placeholder',  'components/footer.html')
+    loadComponent('#sidebar-placeholder', 'sidebar.html'),
+    loadComponent('#topbar-placeholder',  'topbar.html'),
+    loadComponent('#footer-placeholder',  'footer.html')
   ]);
   setActiveNav();
   bindMenuToggle();
