@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Menu Management | Pizza Manager</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<link rel="stylesheet" href="styles/components.css" />
+<link rel="stylesheet" href="styles/dashboard.css" />
+<link rel="stylesheet" href="styles/menu.css" />
+</head>
+<body data-page="menu">
+
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="images/logo.png" alt="Pizza Manager" class="brand-logo"
+          onerror="this.outerHTML='<div class=&quot;brand-logo-fallback&quot;><i class=&quot;fa-solid fa-pizza-slice&quot;></i></div>'">
+        <h2 class="brand-name">Pizza<br><span>Manager</span></h2>
+        <p class="brand-tag">Slice. Serve. Smile.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" data-page="dashboard">
+          <i class="fa-solid fa-house"></i><span>Dashboard</span>
+        </a>
+        <a href="menu.html" class="nav-item active" data-page="menu">
+          <i class="fa-solid fa-utensils"></i><span>Menu Management</span>
+        </a>
+        <a href="orders.html" class="nav-item" data-page="orders">
+          <i class="fa-regular fa-file-lines"></i><span>Orders</span>
+        </a>
+        <a href="inventory.html" class="nav-item" data-page="inventory">
+          <i class="fa-regular fa-envelope-open"></i><span>Inventory</span>
+        </a>
+        <a href="reports.html" class="nav-item" data-page="reports">
+          <i class="fa-solid fa-chart-column"></i><span>Reports</span>
+          <i class="fa-solid fa-chevron-down nav-caret"></i>
+        </a>
+        <a href="settings.html" class="nav-item" data-page="settings">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="signin.html" class="nav-item logout-item">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+      </a>
+
+      <div class="sidebar-art">
+        <i class="fa-solid fa-pizza-slice"></i>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search orders, menu items...">
+        </div>
+
+        <div class="topbar-right">
+          <button class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge">2</span>
+          </button>
+
+          <div class="admin-chip">
+            <img src="images/admin.jpg" alt="Admin" class="admin-img"
+              onerror="this.outerHTML='<div class=&quot;admin-img admin-fallback&quot;><i class=&quot;fa-solid fa-user&quot;></i></div>'">
+            <span class="admin-name">Admin</span>
+            <i class="fa-solid fa-chevron-down admin-caret"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="menu-page">
+
+        <!-- Page header banner -->
+        <section class="menu-banner">
+          <div class="menu-banner-left">
+            <div class="menu-banner-icon"><i class="fa-solid fa-pizza-slice"></i></div>
+            <div>
+              <h1>Menu Management</h1>
+              <p>Manage your delicious pizza menu</p>
+            </div>
+          </div>
+          <button class="add-pizza-btn" id="openAddPizzaBtn">
+            <i class="fa-solid fa-plus"></i> Add New Pizza
+          </button>
+        </section>
+
+        <!-- Toolbar -->
+        <section class="menu-toolbar">
+          <div class="menu-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="pizzaSearch" placeholder="Search by pizza name..." />
+          </div>
+
+          <select id="categoryFilter" class="menu-select">
+            <option value="all">All Categories</option>
+          </select>
+
+          <select id="statusFilter" class="menu-select">
+            <option value="all">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+          </select>
+
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridViewBtn" title="Grid view"><i class="fa-solid fa-table-cells-large"></i></button>
+            <button class="view-btn" id="listViewBtn" title="List view"><i class="fa-solid fa-list"></i></button>
+          </div>
+        </section>
+
+        <!-- Pizza cards -->
+        <section class="menu-grid" id="menuGrid"><!-- Rendered by js/menu.js --></section>
+
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-brand-col">
+            <div class="footer-brand-name">EgoTECH World</div>
+            <p class="footer-brand-desc">
+              Developing ready made and custom solutions for modern challenges.
+            </p>
+          </div>
+
+          <div class="footer-nav-col">
+            <h5 class="footer-col-title">Navigation</h5>
+            <div class="footer-links-grid">
+              <div class="footer-links-col">
+                <a href="#">Home</a>
+                <a href="#">Job</a>
+                <a href="#">Services</a>
+              </div>
+              <div class="footer-links-col">
+                <a href="#">Projects</a>
+                <a href="#">Contact</a>
+                <a href="#">About</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-divider-v"></div>
+
+          <div class="footer-nav-col">
+            <h5 class="footer-col-title">Resources</h5>
+            <div class="footer-links-grid">
+              <div class="footer-links-col">
+                <a href="#">Documentation</a>
+                <a href="#">Pricing</a>
+                <a href="#">Support</a>
+              </div>
+              <div class="footer-links-col">
+                <a href="#">Privacy &amp; Policy</a>
+                <a href="#">Terms &amp; Conditions</a>
+                <a href="#">Contact Us</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-divider-v"></div>
+
+          <div class="footer-social-col">
+            <h5 class="footer-col-title">Stay Connected</h5>
+            <div class="footer-social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+            <p class="footer-follow">Follow Us</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          &copy; 2026 egotechworld.com &nbsp;&ndash;&nbsp;
+          EGOTECHWORLD PVT LTD. All Rights Reserved.
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ================= Add / Edit Pizza Modal ================= -->
+  <div class="mm-overlay" id="pizzaOverlay">
+    <div class="mm-modal">
+      <div class="mm-modal-header">
+        <h2 id="pizzaModalTitle">Add New Pizza</h2>
+        <button class="mm-close" id="closePizzaBtn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="pizzaForm" novalidate>
+        <div class="mm-group">
+          <label for="fieldName">Pizza Name <span class="mm-req">*</span></label>
+          <input type="text" id="fieldName" placeholder="e.g. Pepperoni Pizza" />
+        </div>
+
+        <div class="mm-group">
+          <label for="fieldDescription">Description <span class="mm-req">*</span></label>
+          <textarea id="fieldDescription" rows="2" placeholder="Short description of the pizza"></textarea>
+        </div>
+
+        <div class="mm-row">
+          <div class="mm-group">
+            <label for="fieldCategory">Category <span class="mm-req">*</span></label>
+            <select id="fieldCategory"></select>
+          </div>
+          <div class="mm-group">
+            <label for="fieldPrice">Price (Rs.) <span class="mm-req">*</span></label>
+            <input type="number" id="fieldPrice" min="0" step="10" placeholder="e.g. 2850" />
+          </div>
+        </div>
+
+        <div class="mm-row">
+          <div class="mm-group">
+            <label for="fieldStatus">Status</label>
+            <select id="fieldStatus">
+              <option value="Available" selected>Available</option>
+              <option value="Unavailable">Unavailable</option>
+            </select>
+          </div>
+          <div class="mm-group">
+            <label for="fieldImage">Pizza Photo <span class="mm-hint">(optional)</span></label>
+            <input type="file" id="fieldImage" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="mm-preview" id="imagePreviewWrap" style="display:none;">
+          <img id="imagePreview" alt="Pizza preview" />
+        </div>
+
+        <p class="mm-error" id="pizzaError"></p>
+
+        <div class="mm-actions">
+          <button type="button" class="mm-btn-secondary" id="cancelPizzaBtn">Cancel</button>
+          <button type="submit" class="mm-btn-primary" id="savePizzaBtn">Add Pizza</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script src="js/components.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
