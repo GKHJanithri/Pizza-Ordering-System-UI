@@ -31,9 +31,13 @@ function showInfo() {
 
 function showLogo() {
   if (!saved.logo) return;
-  $('logoImg').src = saved.logo;
-  $('logoImg').hidden = false;
-  $('logoIcon').hidden = true;
+  const currentLogo = document.querySelector('.sidebar-brand .brand-logo, .sidebar-brand .brand-logo-fallback');
+  if (!currentLogo) return;
+  const img = document.createElement('img');
+  img.src = saved.logo;
+  img.alt = 'Restaurant logo';
+  img.className = 'brand-logo';
+  currentLogo.replaceWith(img);
 }
 
 // Load saved values
@@ -44,6 +48,7 @@ fields.forEach(el => {
 });
 showInfo();
 showLogo();
+document.addEventListener('componentsLoaded', showLogo);
 
 // Tabs
 document.querySelectorAll('[data-tab]').forEach(tab => tab.onclick = () => {
@@ -91,10 +96,9 @@ $('download').onclick = () => {
 };
 
 // Search highlights matching settings by hiding the other rows
-$('search').oninput = e => {
+document.addEventListener('input', e => {
+  if (!e.target.matches('.topbar .search-box input')) return;
   const text = e.target.value.toLowerCase();
   document.querySelectorAll('.card label:not(.btn)').forEach(row =>
     row.hidden = !row.firstChild.textContent.toLowerCase().includes(text));
-};
-
-$('menuBtn').onclick = () => document.body.classList.toggle('collapsed');
+});

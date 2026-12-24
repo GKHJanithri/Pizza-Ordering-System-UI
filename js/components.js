@@ -45,6 +45,7 @@ async function loadAllComponents() {
   ]);
   setActiveNav();
   bindMenuToggle();
+  document.dispatchEvent(new Event('componentsLoaded'));
 }
 
 document.addEventListener('DOMContentLoaded', loadAllComponents);
