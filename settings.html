@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Pizza Manager</title>
+  <link rel="stylesheet" href="styles/settings.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="logo"><span id="logoIcon">🍕</span><img id="logoImg" alt="Restaurant logo" hidden><b>Pizza<br><i>Manager</i></b><small>Slice. Serve. Smile.</small></div>
+    <nav>
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="menu.html">🍴 Menu Management</a>
+      <a href="orders.html">🧾 Orders</a>
+      <a href="inventory.html">📦 Inventory</a>
+      <a href="reports.html">📊 Reports</a>
+      <a href="settings.html" class="active">⚙️ Settings</a>
+      <hr>
+      <a href="#">↪ Logout</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <button id="menuBtn" aria-label="Toggle menu">☰</button>
+      <input id="search" type="search" placeholder="🔍 Search settings...">
+      <div class="user">🔔 <em>2</em> <span class="avatar">👩</span> Admin</div>
+    </header>
+
+    <section class="banner">
+      <div class="banner-icon">⚙️</div>
+      <div><h1>Settings</h1><p>Manage your system preferences</p></div>
+    </section>
+
+    <div class="content">
+      <div class="tabs">
+        <button class="active" data-tab="general">⚙️ General Settings</button>
+        <button data-tab="business">🏪 Business Details</button>
+        <button data-tab="payment">💳 Payment Settings</button>
+        <button data-tab="notify">🔔 Notifications</button>
+        <button data-tab="backup">🗄️ System Backup</button>
+      </div>
+
+      <div class="panel" id="general">
+        <div class="top">
+          <form class="card">
+            <h2>⚙️ General Settings</h2>
+            <label>Restaurant Name<input id="restaurant" value="Pizza Manager" required></label>
+            <label>Currency<select id="currency"><option>Sri Lankan Rupee (Rs.)</option><option>US Dollar ($)</option></select></label>
+            <label>Time Zone<select id="zone"><option>Asia/Colombo</option><option>UTC</option></select></label>
+            <label>Language<select id="language"><option>English</option><option>Sinhala</option><option>Tamil</option></select></label>
+            <label>Default Order Status<select id="orderStatus"><option>Pending</option><option>Preparing</option><option>Completed</option></select></label>
+            <button class="btn">💾 Save Changes</button>
+          </form>
+          <section class="card">
+            <h2>🏪 Restaurant Information</h2>
+            <div class="info">
+              <img src="images/Pepperoni_Pizza.jpg" alt="Pepperoni pizza">
+              <div>
+                <p>📞 <span id="phoneText"></span></p>
+                <p>✉️ <span id="emailText"></span></p>
+                <p>📍 <span id="addressText"></span></p>
+                <label class="btn outline">🖼️ Change Logo<input id="logo" type="file" accept="image/*" hidden></label>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="bottom">
+          <section class="card">
+            <h2>🎚️ System Preferences</h2>
+            <label class="toggle">Allow Online Orders<input id="online" type="checkbox" checked></label>
+            <label class="toggle">Enable Email Notifications<input id="emails" type="checkbox" checked></label>
+            <label class="toggle">Auto Print Orders<input id="autoPrint" type="checkbox"></label>
+            <label class="toggle">Enable Low Stock Alerts<input id="stockAlerts" type="checkbox" checked></label>
+          </section>
+          <form class="card">
+            <h2>🕒 Working Hours</h2>
+            <label>Opening Time<input id="open" type="time" value="10:00" required></label>
+            <label>Closing Time<input id="close" type="time" value="23:00" required></label>
+            <button class="btn">💾 Save Hours</button>
+          </form>
+          <form class="card" id="account">
+            <h2>👤 Account Settings</h2>
+            <label>Admin Name<input id="admin" value="Admin" required></label>
+            <label>Email Address<input id="adminEmail" type="email" value="admin@pizzamanager.com" required></label>
+            <label>New Password<input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="Change password"></label>
+            <button class="btn">🔑 Update Account</button>
+          </form>
+        </div>
+      </div>
+
+      <form class="card panel small" id="business" hidden>
+        <h2>🏪 Business Details</h2>
+        <label>Phone<input id="phone" value="+94 77 123 4567" required></label>
+        <label>Email<input id="email" type="email" value="info@pizzamanager.com" required></label>
+        <label>Address<input id="address" value="123 Pizza Street, Colombo 01" required></label>
+        <button class="btn">💾 Save Details</button>
+      </form>
+
+      <section class="card panel small" id="payment" hidden>
+        <h2>💳 Payment Settings</h2>
+        <label class="toggle">Accept Cash<input id="cash" type="checkbox" checked></label>
+        <label class="toggle">Accept Card<input id="cardPay" type="checkbox" checked></label>
+        <label class="toggle">Accept Online Payment<input id="onlinePay" type="checkbox" checked></label>
+      </section>
+
+      <section class="card panel small" id="notify" hidden>
+        <h2>🔔 Notifications</h2>
+        <label class="toggle">New Order Alerts<input id="newOrder" type="checkbox" checked></label>
+        <label class="toggle">Daily Sales Summary<input id="daily" type="checkbox"></label>
+      </section>
+
+      <section class="card panel small" id="backup" hidden>
+        <h2>🗄️ System Backup</h2>
+        <p>Download your saved settings as a file.</p>
+        <button class="btn" id="download">⬇️ Download Backup</button>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="js/settings.js"></script>
+</body>
+</html>
