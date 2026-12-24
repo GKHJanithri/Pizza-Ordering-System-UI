@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════
    Pizza Manager — components.js
-   Loads sidebar, topbar, footer into every page.
-   Needs Live Server (fetch). Open via http://, not file://
+   Loads sidebar, topbar, and footer into pages with placeholders.
+   Existing placeholder markup acts as a fallback when opened via file://.
    ═══════════════════════════════════════════ */
 
 const componentBaseUrl = new URL('../components/', document.currentScript.src);
@@ -9,6 +9,7 @@ const componentBaseUrl = new URL('../components/', document.currentScript.src);
 async function loadComponent(selector, fileName) {
   const target = document.querySelector(selector);
   if (!target) return;
+  if (window.location.protocol === 'file:' && target.childElementCount > 0) return;
   try {
     const componentUrl = new URL(fileName, componentBaseUrl);
     const res = await fetch(componentUrl);

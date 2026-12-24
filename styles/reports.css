@@ -1,0 +1,212 @@
+.reports-page {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 28px 28px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+}
+
+.reports-page button,
+.reports-page input,
+.reports-page select { font: inherit; }
+.reports-page button { cursor: pointer; }
+.reports-page ul { list-style: none; }
+
+.reports-page .banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 28px;
+  background: #feeee1;
+  border-radius: 12px;
+}
+
+.reports-page .banner-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #f96a0e;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+}
+
+.reports-page .banner h1 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.reports-page .banner p { color: #6b7280; font-size: 12px; }
+.reports-page select {
+  border: 1px solid #e8ddd4;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.reports-page .actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 14px; }
+.reports-page .btn {
+  background: #f96a0e;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.reports-page .btn:hover { background: #e25b05; }
+
+.reports-page .content { display: grid; gap: 18px; }
+.reports-page .card {
+  background: #fff;
+  border: 1px solid #f1e6dd;
+  border-radius: 12px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+.reports-page h2 { font-size: 14px; font-weight: 700; }
+.reports-page .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.reports-page .head a {
+  color: #f96a0e;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reports-page .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.reports-page .stat {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(160deg, #fff 65%, var(--bg));
+}
+.reports-page .stat > span {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--c);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+.reports-page .stat > div { font-size: 11px; font-weight: 500; }
+.reports-page .stat b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 4px 0;
+}
+.reports-page .stat small { color: #17922e; font-size: 10px; font-weight: 600; }
+.reports-page .orange { --c: #f96a0e; --bg: #ffe0c7; }
+.reports-page .purple { --c: #9b6ae0; --bg: #e6d9fb; }
+.reports-page .green { --c: #22ac49; --bg: #d5f1d9; }
+.reports-page .blue { --c: #2e8fee; --bg: #d3e8ff; }
+
+.reports-page .top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+.reports-page .key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff6b0a;
+  margin-left: 14px;
+}
+.reports-page .key { font-size: 11px; }
+.reports-page .key i.light { background: #ffd4b3; }
+.reports-page #chart { width: 100%; height: auto; font-size: 11px; }
+.reports-page #pizzas li {
+  display: grid;
+  grid-template-columns: 62px 1fr auto 40px;
+  gap: 14px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid #f4ece6;
+  font-size: 11px;
+}
+.reports-page #pizzas li b { font-weight: 500; }
+.reports-page #pizzas li > span:first-of-type { font-weight: 600; }
+.reports-page #pizzas img { width: 52px; height: 42px; object-fit: cover; border-radius: 50%; }
+.reports-page .bar { height: 9px; background: #ece9e6; border-radius: 9px; margin-top: 6px; }
+.reports-page .bar div { height: 100%; background: #f96a0e; border-radius: 9px; }
+
+.reports-page .bottom { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 18px; }
+.reports-page .category { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 20px; }
+.reports-page .pie {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: conic-gradient(#ff6b0a 0 35%, #22ac49 0 60%, #9b6ae0 0 80%, #ffbc1f 0);
+}
+.reports-page .legend { flex: 1; min-width: 120px; }
+.reports-page .legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  font-size: 11px;
+}
+.reports-page .legend li::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.reports-page .legend b { margin-left: auto; }
+.reports-page .table-wrap { overflow-x: auto; }
+.reports-page table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: 11px; }
+.reports-page th,
+.reports-page td { text-align: left; padding: 8px; border-bottom: 1px solid #f4ece6; }
+.reports-page th { font-weight: 500; }
+.reports-page th { background: #fef6f0; }
+.reports-page .promo {
+  min-height: 230px;
+  border-radius: 12px;
+  padding: 30px 22px;
+  color: #fff;
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--orange);
+  background: linear-gradient(#2b2826 35%, transparent), url("../images/Pepperoni_Pizza.jpg") center / cover, #2b2826;
+}
+
+@media (max-width: 1200px) {
+  .reports-page .stats { grid-template-columns: repeat(2, 1fr); }
+  .reports-page .top,
+  .reports-page .bottom { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .reports-page { padding: 14px 16px 24px; }
+  .reports-page .stats { grid-template-columns: 1fr; }
+  .reports-page .banner-icon { display: none; }
+  .reports-page .actions { margin-left: 0; }
+}
+
+@media print {
+  #sidebar,
+  .topbar,
+  .reports-page .actions,
+  .reports-page .head a,
+  #footer-placeholder { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .reports-page { display: block; padding: 0; }
+  .reports-page .card { break-inside: avoid; }
+}
